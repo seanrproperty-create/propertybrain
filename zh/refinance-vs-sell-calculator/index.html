@@ -222,7 +222,7 @@
           <p>大多数出租房贷款机构将再融资上限设为<strong>75% LTV</strong>，不过部分专业贷款机构会以更高利率提供 80%。贷款机构还会实施利息覆盖率(ICR)压力测试——月租金通常必须在约 5.5–6% 的压力利率下，覆盖新月度利息还款的 125–145%。请使用上方计算器核算数字，确认您的租金收入能否支持目标 LTV 下的新贷款。</p>
 
           <h3 style="margin:1.25rem 0 0.5rem">CGT 递延的优势</h3>
-          <p>出售会即刻并永久性地固化您的 CGT 负债。以一套购入价 £120,000、售出价 £200,000 的房产为例，按 24% 税率计算 £77,000 应税收益(扣除 £3,000 免税额后)的 CGT 为 £18,480——这笔钱将立即损失。而通过再融资，这 £18,480 会继续保持投资状态并产生回报，直到您最终出售。在 5 年的再投资期内，仅递延的税款在合理的房产回报率下就可能产生可观的复利效应。</p>
+          <p>出售会即刻并永久性地固化您的 CGT 负债。以一套购入价 £120,000、售出价 £200,000 的房产为例，按 24% 税率计算 £72,500 应税收益(扣除 £4,500 出售费用和 £3,000 免税额后)的 CGT 为 £17,400——这笔钱将立即损失。而通过再融资，这 £17,400 会继续保持投资状态并产生回报，直到您最终出售。在 5 年的再投资期内，仅递延的税款在合理的房产回报率下就可能产生可观的复利效应。</p>
 
           <h3 style="margin:1.25rem 0 0.5rem">何时出售更为合理</h3>
           <p>在以下情况下，出售会成为更好的选择：房产按当前利率再融资后产生负现金流或极低现金流；您希望获得完全的流动性且不再承担持续义务；您正在为退休做准备而整合资产组合；或预计 CGT 税率将大幅上升(使进一步递延吸引力下降)。如果扣除新按揭还款后的月度现金流为负，则再融资的长期理由将大打折扣。</p>
@@ -305,19 +305,19 @@
   <div class="footer-bottom"><span>PropertyBrain.uk 由 EIGHTFINITY LTD 运营，该公司为英国注册公司。</span></div>
 </footer>
 
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 function runRVS() {
   var propValue      = parseFloat(document.getElementById('rvs-value').value) || 0;
   var curMortgage    = parseFloat(document.getElementById('rvs-current-mortgage').value) || 0;
   var origPurchase   = parseFloat(document.getElementById('rvs-original-purchase').value) || 0;
   var rent           = parseFloat(document.getElementById('rvs-rent').value) || 0;
-  var ltv            = parseFloat(document.getElementById('rvs-ltv').value) || 75;
+  var ltv            = numOr('rvs-ltv', 75);
   var newRate        = parseFloat(document.getElementById('rvs-rate').value) || 5.5;
   var arrangeFee     = parseFloat(document.getElementById('rvs-arrangement').value) || 0;
   var legalRefi      = parseFloat(document.getElementById('rvs-legal-refi').value) || 0;
   var erc            = parseFloat(document.getElementById('rvs-erc').value) || 0;
-  var agentPct       = parseFloat(document.getElementById('rvs-agent').value) || 1.5;
+  var agentPct       = numOr('rvs-agent', 1.5);
   var legalSale      = parseFloat(document.getElementById('rvs-legal-sale').value) || 0;
   var cgtEl          = document.querySelector('input[name="rvs-cgt"]:checked');
   var cgtRate        = cgtEl ? parseFloat(cgtEl.value) : 0.24;
@@ -334,7 +334,7 @@ function runRVS() {
   // SELL
   var agentFee       = propValue * agentPct / 100;
   var totalSellCosts = agentFee + legalSale;
-  var cgtGain        = propValue - origPurchase;
+  var cgtGain        = propValue - origPurchase - totalSellCosts;
   var taxable        = Math.max(0, cgtGain - 3000);
   var cgtDue         = taxable * cgtRate;
   var netCashSell    = propValue - curMortgage - totalSellCosts - cgtDue;

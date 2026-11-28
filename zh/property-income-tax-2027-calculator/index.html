@@ -71,7 +71,7 @@
 
 <main class="main-content">
   <div class="container">
-    <div class="notice"><strong>不构成税务建议。</strong>这些税率尚未生效——将于2025-26财政法案获得皇家批准后从2027年4月6日起生效。仅适用于英格兰、威尔士和北爱尔兰；苏格兰有自己的所得税制度，可能会采用不同的房产税率。这是一个简化的示例模型——未考虑超过10万英镑收入的个人免税额递减，也未考虑第24条按贷款利息抵税的机制。如果您需要扣除按贷款利息，请先使用我们的<a href="../section-24-calculator/">第24条计算器</a>计算出净利润，然后将该数字输入下方。</div>
+    <div class="notice"><strong>不构成税务建议。</strong>这些税率尚未生效——将于2025-26财政法案获得皇家批准后从2027年4月6日起生效。仅适用于英格兰、威尔士和北爱尔兰；苏格兰有自己的所得税制度，可能会采用不同的房产税率。这是一个简化的示例模型——已考虑超过10万英镑收入的个人免税额递减，但未考虑第24条按贷款利息抵税的机制。如果您需要扣除按贷款利息，请先使用我们的<a href="../section-24-calculator/">第24条计算器</a>计算出净利润，然后将该数字输入下方。</div>
 
     <div class="calc-layout">
       <div>
@@ -158,12 +158,15 @@
   </div>
 </footer>
 
-<script src="../assets/js/calculators.js"></script>
+<script src="../assets/js/calculators.js?v=4"></script>
 <script>
 (function () {
   var PA = 12570, BASIC_LIMIT = 50270, HIGHER_LIMIT = 125140;
-  function sliceTax(start, end, rBasic, rHigher, rAdd) {
-    var bounds = [0, PA, BASIC_LIMIT, HIGHER_LIMIT, Infinity];
+  // Allowance falls by 1 for every 2 of income above 100,000
+  function allowance(total) { return Math.max(0, PA - Math.max(0, total - 100000) / 2); }
+  function sliceTax(start, end, rBasic, rHigher, rAdd, income) {
+    var pa = allowance(income);
+    var bounds = [0, pa, pa + (BASIC_LIMIT - PA), HIGHER_LIMIT, Infinity];
     var rates = [0, rBasic, rHigher, rAdd];
     var tax = 0;
     for (var i = 0; i < 4; i++) {
@@ -179,14 +182,15 @@
     var otherIncome = parseFloat(document.getElementById('other_income').value) || 0;
     var propertyProfit = parseFloat(document.getElementById('property_profit').value) || 0;
 
-    var totalToday = sliceTax(0, otherIncome + propertyProfit, 0.20, 0.40, 0.45);
-    var otherAlone = sliceTax(0, otherIncome, 0.20, 0.40, 0.45);
+    var totalToday = sliceTax(0, otherIncome + propertyProfit, 0.20, 0.40, 0.45, otherIncome + propertyProfit);
+    var otherAlone = sliceTax(0, otherIncome, 0.20, 0.40, 0.45, otherIncome);
     var propTaxToday = totalToday - otherAlone;
     var netToday = propertyProfit - propTaxToday;
 
-    var otherTax2027 = sliceTax(0, otherIncome, 0.20, 0.40, 0.45);
-    var propTax2027 = sliceTax(otherIncome, otherIncome + propertyProfit, 0.22, 0.42, 0.47);
-    var total2027 = otherTax2027 + propTax2027;
+    var otherTax2027 = sliceTax(0, otherIncome, 0.20, 0.40, 0.45, otherIncome + propertyProfit);
+    var propSlice2027 = sliceTax(otherIncome, otherIncome + propertyProfit, 0.22, 0.42, 0.47, otherIncome + propertyProfit);
+    var total2027 = otherTax2027 + propSlice2027;
+    var propTax2027 = total2027 - otherAlone;
     var net2027 = propertyProfit - propTax2027;
 
     var extraTax = total2027 - totalToday;

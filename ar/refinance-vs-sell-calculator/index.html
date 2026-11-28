@@ -222,7 +222,7 @@
           <p>يحدد معظم مقرضي BTL إعادة التمويل عند <strong>75% LTV</strong>، على الرغم من أن بعض المقرضين المتخصصين يقدمون 80% بمعدلات أعلى. يطبّق المقرضون أيضًا اختبار ضغط نسبة تغطية الفائدة (ICR) — يجب أن يغطي الإيجار الشهري عادةً 125–145% من قسط الفائدة الشهري الجديد بمعدل ضغط يبلغ حوالي 5.5–6%. احسب الأرقام في الحاسبة أعلاه للتحقق من أن دخل إيجارك يدعم الاقتراض الجديد عند LTV المستهدف.</p>
 
           <h3 style="margin:1.25rem 0 0.5rem">ميزة تأجيل CGT</h3>
-          <p>يُثبّت البيع التزامك بـ CGT الآن وبشكل دائم. على عقار تم شراؤه بـ 120,000 جنيه إسترليني وبيعه بـ 200,000 جنيه إسترليني، تبلغ CGT بمعدل 24% على الربح الخاضع للضريبة 77,000 جنيه إسترليني (بعد إعفاء 3,000) 18,480 جنيهًا إسترلينيًا — أموال تخسرها فورًا. من خلال إعادة التمويل بدلاً من ذلك، يبقى ذلك المبلغ 18,480 مستثمرًا ويولّد عوائد حتى تبيع في النهاية. على مدى أفق إعادة استثمار لمدة 5 سنوات، يمكن أن تتراكم الضريبة المؤجلة وحدها بشكل ملموس عند عوائد عقارية معقولة.</p>
+          <p>يُثبّت البيع التزامك بـ CGT الآن وبشكل دائم. على عقار تم شراؤه بـ 120,000 جنيه إسترليني وبيعه بـ 200,000 جنيه إسترليني، تبلغ CGT بمعدل 24% على الربح الخاضع للضريبة 72,500 جنيه إسترليني (بعد خصم تكاليف بيع 4,500 وإعفاء 3,000) 17,400 جنيهًا إسترلينيًا — أموال تخسرها فورًا. من خلال إعادة التمويل بدلاً من ذلك، يبقى ذلك المبلغ 17,400 مستثمرًا ويولّد عوائد حتى تبيع في النهاية. على مدى أفق إعادة استثمار لمدة 5 سنوات، يمكن أن تتراكم الضريبة المؤجلة وحدها بشكل ملموس عند عوائد عقارية معقولة.</p>
 
           <h3 style="margin:1.25rem 0 0.5rem">متى يكون البيع أكثر منطقية</h3>
           <p>يصبح البيع الخيار الأفضل عندما: يولّد العقار تدفقًا نقديًا سلبيًا أو منخفضًا جدًا بعد إعادة التمويل بالمعدلات الحالية؛ تريد سيولة كاملة دون التزامات مستمرة؛ تقوم بتوحيد محفظة قبل التقاعد؛ أو من المتوقع أن ترتفع معدلات CGT بشكل كبير (مما يجعل التأجيل الإضافي أقل جاذبية). إذا كان التدفق النقدي الشهري بعد قسط الرهن العقاري الجديد سلبيًا، تضعف حجة إعادة التمويل طويلة الأجل بشكل كبير.</p>
@@ -305,19 +305,19 @@
   <div class="footer-bottom"><span>يُدار موقع PropertyBrain.uk بواسطة EIGHTFINITY LTD، شركة مسجلة في المملكة المتحدة.</span></div>
 </footer>
 
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 function runRVS() {
   var propValue      = parseFloat(document.getElementById('rvs-value').value) || 0;
   var curMortgage    = parseFloat(document.getElementById('rvs-current-mortgage').value) || 0;
   var origPurchase   = parseFloat(document.getElementById('rvs-original-purchase').value) || 0;
   var rent           = parseFloat(document.getElementById('rvs-rent').value) || 0;
-  var ltv            = parseFloat(document.getElementById('rvs-ltv').value) || 75;
+  var ltv            = numOr('rvs-ltv', 75);
   var newRate        = parseFloat(document.getElementById('rvs-rate').value) || 5.5;
   var arrangeFee     = parseFloat(document.getElementById('rvs-arrangement').value) || 0;
   var legalRefi      = parseFloat(document.getElementById('rvs-legal-refi').value) || 0;
   var erc            = parseFloat(document.getElementById('rvs-erc').value) || 0;
-  var agentPct       = parseFloat(document.getElementById('rvs-agent').value) || 1.5;
+  var agentPct       = numOr('rvs-agent', 1.5);
   var legalSale      = parseFloat(document.getElementById('rvs-legal-sale').value) || 0;
   var cgtEl          = document.querySelector('input[name="rvs-cgt"]:checked');
   var cgtRate        = cgtEl ? parseFloat(cgtEl.value) : 0.24;
@@ -334,7 +334,7 @@ function runRVS() {
   // SELL
   var agentFee       = propValue * agentPct / 100;
   var totalSellCosts = agentFee + legalSale;
-  var cgtGain        = propValue - origPurchase;
+  var cgtGain        = propValue - origPurchase - totalSellCosts;
   var taxable        = Math.max(0, cgtGain - 3000);
   var cgtDue         = taxable * cgtRate;
   var netCashSell    = propValue - curMortgage - totalSellCosts - cgtDue;

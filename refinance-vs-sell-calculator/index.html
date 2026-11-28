@@ -222,7 +222,7 @@
           <p>Most BTL lenders cap remortgages at <strong>75% LTV</strong>, though some specialist lenders offer 80% at higher rates. Lenders also apply an interest coverage ratio (ICR) stress test — monthly rent must typically cover 125–145% of the new monthly interest payment at a stressed rate of around 5.5–6%. Run the numbers in the calculator above to check your rental income supports the new borrowing at your target LTV.</p>
 
           <h3 style="margin:1.25rem 0 0.5rem">The CGT deferral advantage</h3>
-          <p>Selling crystallises your CGT liability now and permanently. On a property purchased for £120,000 and sold for £200,000, CGT at 24% on the £77,000 taxable gain (after £3,000 exempt) equals £18,480 — money you lose immediately. By refinancing instead, that £18,480 stays invested, generating returns, until you eventually sell. Over a 5-year reinvestment horizon, the deferred tax alone could compound meaningfully at reasonable property returns.</p>
+          <p>Selling crystallises your CGT liability now and permanently. On a property purchased for £120,000 and sold for £200,000, CGT at 24% on the £72,500 taxable gain (after £4,500 selling costs and £3,000 exempt) equals £17,400 — money you lose immediately. By refinancing instead, that £17,400 stays invested, generating returns, until you eventually sell. Over a 5-year reinvestment horizon, the deferred tax alone could compound meaningfully at reasonable property returns.</p>
 
           <h3 style="margin:1.25rem 0 0.5rem">When selling makes more sense</h3>
           <p>Selling becomes the better option when: the property generates negative or very low cashflow after refinancing at current rates; you want complete liquidity with no ongoing obligations; you are consolidating a portfolio ahead of retirement; or CGT rates are expected to rise significantly (making further deferral less attractive). If the monthly cashflow after the new mortgage payment is negative, the long-term argument for refinancing weakens considerably.</p>
@@ -305,19 +305,19 @@
   <div class="footer-bottom"><span>PropertyBrain.uk is operated by EIGHTFINITY LTD, a registered company in the United Kingdom.</span></div>
 </footer>
 
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 function runRVS() {
   var propValue      = parseFloat(document.getElementById('rvs-value').value) || 0;
   var curMortgage    = parseFloat(document.getElementById('rvs-current-mortgage').value) || 0;
   var origPurchase   = parseFloat(document.getElementById('rvs-original-purchase').value) || 0;
   var rent           = parseFloat(document.getElementById('rvs-rent').value) || 0;
-  var ltv            = parseFloat(document.getElementById('rvs-ltv').value) || 75;
+  var ltv            = numOr('rvs-ltv', 75);
   var newRate        = parseFloat(document.getElementById('rvs-rate').value) || 5.5;
   var arrangeFee     = parseFloat(document.getElementById('rvs-arrangement').value) || 0;
   var legalRefi      = parseFloat(document.getElementById('rvs-legal-refi').value) || 0;
   var erc            = parseFloat(document.getElementById('rvs-erc').value) || 0;
-  var agentPct       = parseFloat(document.getElementById('rvs-agent').value) || 1.5;
+  var agentPct       = numOr('rvs-agent', 1.5);
   var legalSale      = parseFloat(document.getElementById('rvs-legal-sale').value) || 0;
   var cgtEl          = document.querySelector('input[name="rvs-cgt"]:checked');
   var cgtRate        = cgtEl ? parseFloat(cgtEl.value) : 0.24;
@@ -334,7 +334,7 @@ function runRVS() {
   // SELL
   var agentFee       = propValue * agentPct / 100;
   var totalSellCosts = agentFee + legalSale;
-  var cgtGain        = propValue - origPurchase;
+  var cgtGain        = propValue - origPurchase - totalSellCosts;
   var taxable        = Math.max(0, cgtGain - 3000);
   var cgtDue         = taxable * cgtRate;
   var netCashSell    = propValue - curMortgage - totalSellCosts - cgtDue;

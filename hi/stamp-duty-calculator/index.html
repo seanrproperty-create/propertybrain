@@ -236,7 +236,7 @@
   <div class="footer-bottom"><span>PropertyBrain.uk का संचालन EIGHTFINITY LTD द्वारा किया जाता है, जो यूनाइटेड किंगडम में पंजीकृत एक कंपनी है।</span></div>
 </footer>
 
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 function runSD() {
   var price = parseFloat(document.getElementById('sd-price').value)||0;
@@ -271,7 +271,7 @@ function runSD() {
 
   // FTB note
   var note = document.getElementById('sd-ftb-note');
-  if (note) note.style.display = (type === 'firsttime') ? '' : 'none';
+  if (note) note.style.display = (type === 'firsttime' && country === 'england') ? '' : 'none';
 
   gtag('event','calculator_used',{calc:'stamp_duty',price:price,country:country,type:type,total:result.total});
 }

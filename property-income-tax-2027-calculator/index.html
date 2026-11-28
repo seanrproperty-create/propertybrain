@@ -71,7 +71,7 @@
 
 <main class="main-content">
   <div class="container">
-    <div class="notice"><strong>Not tax advice.</strong> These rates are not yet in force — they take effect from 6 April 2027, once the Finance Bill 2025-26 receives Royal Assent. Applies to England, Wales and Northern Ireland only; Scotland sets its own income tax and may adopt different property rates. This is a simplified illustrative model — it doesn’t account for the Personal Allowance taper above £100,000 or the Section 24 mortgage-interest finance-cost credit. For your net rental profit after mortgage interest, use our <a href="section-24-calculator/">Section 24 Calculator</a> first, then enter that figure below.</div>
+    <div class="notice"><strong>Not tax advice.</strong> These rates are not yet in force — they take effect from 6 April 2027, once the Finance Bill 2025-26 receives Royal Assent. Applies to England, Wales and Northern Ireland only; Scotland sets its own income tax and may adopt different property rates. This is a simplified illustrative model — it includes the Personal Allowance reduction above £100,000, but not the Section 24 mortgage-interest finance-cost credit. For your net rental profit after mortgage interest, use our <a href="section-24-calculator/">Section 24 Calculator</a> first, then enter that figure below.</div>
 
     <div class="compliance-badge"><span class="verification-dot">●</span> <span class="timestamp-text">Last Verified: 22 November 2026</span></div>
 
@@ -160,14 +160,17 @@
   </div>
 </footer>
 
-<script src="/assets/js/calculators.js"></script>
+<script src="/assets/js/calculators.js?v=4"></script>
 <script>
 (function () {
   var PA = 12570, BASIC_LIMIT = 50270, HIGHER_LIMIT = 125140;
   var RATE_BASIC = 20, RATE_HIGHER = 40, RATE_ADDITIONAL = 45;
   var RATE_BASIC_2027 = 22, RATE_HIGHER_2027 = 42, RATE_ADDITIONAL_2027 = 47;
-  function sliceTax(start, end, rBasic, rHigher, rAdd) {
-    var bounds = [0, PA, BASIC_LIMIT, HIGHER_LIMIT, Infinity];
+  // Allowance falls by 1 for every 2 of income above 100,000
+  function allowance(total) { return Math.max(0, PA - Math.max(0, total - 100000) / 2); }
+  function sliceTax(start, end, rBasic, rHigher, rAdd, income) {
+    var pa = allowance(income);
+    var bounds = [0, pa, pa + (BASIC_LIMIT - PA), HIGHER_LIMIT, Infinity];
     var rates = [0, rBasic / 100, rHigher / 100, rAdd / 100];
     var tax = 0;
     for (var i = 0; i < 4; i++) {
@@ -183,14 +186,15 @@
     var otherIncome = parseFloat(document.getElementById('other_income').value) || 0;
     var propertyProfit = parseFloat(document.getElementById('property_profit').value) || 0;
 
-    var totalToday = sliceTax(0, otherIncome + propertyProfit, RATE_BASIC, RATE_HIGHER, RATE_ADDITIONAL);
-    var otherAlone = sliceTax(0, otherIncome, RATE_BASIC, RATE_HIGHER, RATE_ADDITIONAL);
+    var totalToday = sliceTax(0, otherIncome + propertyProfit, RATE_BASIC, RATE_HIGHER, RATE_ADDITIONAL, otherIncome + propertyProfit);
+    var otherAlone = sliceTax(0, otherIncome, RATE_BASIC, RATE_HIGHER, RATE_ADDITIONAL, otherIncome);
     var propTaxToday = totalToday - otherAlone;
     var netToday = propertyProfit - propTaxToday;
 
-    var otherTax2027 = sliceTax(0, otherIncome, RATE_BASIC, RATE_HIGHER, RATE_ADDITIONAL);
-    var propTax2027 = sliceTax(otherIncome, otherIncome + propertyProfit, RATE_BASIC_2027, RATE_HIGHER_2027, RATE_ADDITIONAL_2027);
-    var total2027 = otherTax2027 + propTax2027;
+    var otherTax2027 = sliceTax(0, otherIncome, RATE_BASIC, RATE_HIGHER, RATE_ADDITIONAL, otherIncome + propertyProfit);
+    var propSlice2027 = sliceTax(otherIncome, otherIncome + propertyProfit, RATE_BASIC_2027, RATE_HIGHER_2027, RATE_ADDITIONAL_2027, otherIncome + propertyProfit);
+    var total2027 = otherTax2027 + propSlice2027;
+    var propTax2027 = total2027 - otherAlone;
     var net2027 = propertyProfit - propTax2027;
 
     var extraTax = total2027 - totalToday;

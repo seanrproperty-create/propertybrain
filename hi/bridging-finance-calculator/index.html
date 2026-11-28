@@ -66,7 +66,7 @@
   <div class="container">
     <div class="breadcrumb"><a href="/">होम</a> › ब्रिजिंग फाइनेंस कैलकुलेटर</div>
     <h1>यूके ब्रिजिंग फाइनेंस कैलकुलेटर</h1>
-    <p>किसी भी यूके ब्रिजिंग लोन के लिए अरेंजमेंट फ़ीस, मासिक ब्याज, एग्ज़िट फ़ीस, कुल लागत और प्रभावी APR की गणना करें — तुरंत।</p>
+    <p>किसी भी यूके ब्रिजिंग लोन के लिए अरेंजमेंट फ़ीस, मासिक ब्याज, एग्ज़िट फ़ीस, कुल लागत और फीस सहित साधारण सालाना लागत की गणना करें — तुरंत।</p>
   </div>
 </section>
 
@@ -128,7 +128,7 @@
             <div class="result-divider"></div>
             <div class="result-row"><span class="result-row__label">प्राप्त नेट फंड्स</span><span class="result-row__value" id="r_net_funds">—</span></div>
             <div class="result-row"><span class="result-row__label">आवश्यक कुल नकद</span><span class="result-row__value accent" id="r_cash_needed">—</span></div>
-            <div class="result-row"><span class="result-row__label">प्रभावी APR</span><span class="result-row__value" id="r_apr">—</span></div>
+            <div class="result-row"><span class="result-row__label">सालाना लागत, फीस सहित (साधारण)</span><span class="result-row__value" id="r_apr">—</span></div>
           </div>
         </div>
       </div>
@@ -243,7 +243,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/calculators.js"></script>
+<script src="/assets/js/calculators.js?v=4"></script>
 <script>
 function calc() {
   const purchase = parseFloat(document.getElementById('purchase').value) || 0;

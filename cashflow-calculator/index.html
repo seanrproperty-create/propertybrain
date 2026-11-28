@@ -142,11 +142,11 @@
   </div>
   <div class="footer-bottom"><span>PropertyBrain.uk is operated by EIGHTFINITY LTD, a registered company in the United Kingdom.</span></div>
 </footer>
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 function runCF() {
   var rent = parseFloat(document.getElementById('cf-rent').value)||0;
-  var voidPct = parseFloat(document.getElementById('cf-void').value)||4;
+  var voidPct = numOr('cf-void', 4);
   var mortgage = parseFloat(document.getElementById('cf-mortgage').value)||0;
   var mgmt = parseFloat(document.getElementById('cf-mgmt').value)||0;
   var maint = parseFloat(document.getElementById('cf-maint').value)||0;

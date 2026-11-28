@@ -66,7 +66,7 @@
   <div class="container">
     <div class="breadcrumb"><a href="/">Home</a> › Bridging Finance Calculator</div>
     <h1>Bridging Finance Calculator UK</h1>
-    <p>Calculate arrangement fee, monthly interest, exit fee, total cost, and effective APR for any UK bridging loan — instantly.</p>
+    <p>Calculate arrangement fee, monthly interest, exit fee, total cost, and simple yearly cost including fees for any UK bridging loan — instantly.</p>
   </div>
 </section>
 
@@ -129,7 +129,7 @@
             <div class="result-divider"></div>
             <div class="result-row"><span class="result-row__label">Net Funds Received</span><span class="result-row__value" id="r_net_funds">—</span></div>
             <div class="result-row"><span class="result-row__label">Total Cash Needed</span><span class="result-row__value accent" id="r_cash_needed">—</span></div>
-            <div class="result-row"><span class="result-row__label">Effective APR</span><span class="result-row__value" id="r_apr">—</span></div>
+            <div class="result-row"><span class="result-row__label">Yearly cost incl. fees (simple)</span><span class="result-row__value" id="r_apr">—</span></div>
           </div>
         </div>
       </div>
@@ -252,7 +252,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/calculators.js"></script>
+<script src="/assets/js/calculators.js?v=4"></script>
 <script>
 function calc() {
   const purchase = parseFloat(document.getElementById('purchase').value) || 0;

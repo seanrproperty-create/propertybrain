@@ -148,7 +148,7 @@
   </div>
   <div class="footer-bottom"><span>PropertyBrain.uk is operated by EIGHTFINITY LTD, a registered company in the United Kingdom.</span></div>
 </footer>
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 function runHMO() {
   var price = parseFloat(document.getElementById('hmo-price').value)||0;
@@ -156,8 +156,8 @@ function runHMO() {
   var roomRent = parseFloat(document.getElementById('hmo-room-rent').value)||0;
   var mortgage = parseFloat(document.getElementById('hmo-mortgage').value)||0;
   var bills = parseFloat(document.getElementById('hmo-bills').value)||0;
-  var mgmtPct = parseFloat(document.getElementById('hmo-mgmt').value)||12;
-  var maintPct = parseFloat(document.getElementById('hmo-maint').value)||5;
+  var mgmtPct = numOr('hmo-mgmt', 12);
+  var maintPct = numOr('hmo-maint', 5);
 
   var r = calcHMO(price, rooms, roomRent, bills, mgmtPct, maintPct, mortgage);
 

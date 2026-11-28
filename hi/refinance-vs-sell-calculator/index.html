@@ -222,7 +222,7 @@
           <p>अधिकांश BTL लेंडर्स रीमॉर्गेज को इस पर सीमित रखते हैं <strong>75% LTV</strong>, हालांकि कुछ विशेषज्ञ लेंडर्स उच्च दरों पर 80% पेश करते हैं। लेंडर्स एक इंटरेस्ट कवरेज रेशियो (ICR) स्ट्रेस टेस्ट भी लागू करते हैं — मासिक किराए को आमतौर पर लगभग 5.5–6% की स्ट्रेस्ड दर पर नए मासिक ब्याज भुगतान का 125–145% कवर करना होता है। अपने टारगेट LTV पर नई उधारी को आपकी किराया आय सपोर्ट करती है या नहीं, यह जांचने के लिए ऊपर दिए कैलकुलेटर में आंकड़े चलाएं।</p>
 
           <h3 style="margin:1.25rem 0 0.5rem">CGT डिफ़रल का लाभ</h3>
-          <p>बेचने से आपकी CGT देयता अभी और स्थायी रूप से तय हो जाती है। £120,000 में खरीदी गई और £200,000 में बेची गई प्रॉपर्टी पर, £77,000 टैक्सेबल गेन (£3,000 छूट के बाद) पर 24% CGT £18,480 के बराबर होती है — वह पैसा जो आप तुरंत गंवा देते हैं। इसके बजाय रीफाइनेंस करने से, वह £18,480 निवेशित रहता है, रिटर्न पैदा करता है, जब तक आप अंततः बेचते नहीं। 5-वर्षीय रीइन्वेस्टमेंट क्षितिज में, डिफ़र्ड टैक्स अकेले उचित प्रॉपर्टी रिटर्न पर सार्थक रूप से कंपाउंड हो सकता है।</p>
+          <p>बेचने से आपकी CGT देयता अभी और स्थायी रूप से तय हो जाती है। £120,000 में खरीदी गई और £200,000 में बेची गई प्रॉपर्टी पर, £72,500 टैक्सेबल गेन (£4,500 बेचने की लागत और £3,000 छूट के बाद) पर 24% CGT £17,400 के बराबर होती है — वह पैसा जो आप तुरंत गंवा देते हैं। इसके बजाय रीफाइनेंस करने से, वह £17,400 निवेशित रहता है, रिटर्न पैदा करता है, जब तक आप अंततः बेचते नहीं। 5-वर्षीय रीइन्वेस्टमेंट क्षितिज में, डिफ़र्ड टैक्स अकेले उचित प्रॉपर्टी रिटर्न पर सार्थक रूप से कंपाउंड हो सकता है।</p>
 
           <h3 style="margin:1.25rem 0 0.5rem">बेचना कब अधिक उचित है</h3>
           <p>बिक्री एक बेहतर विकल्प तब बन जाती है जब: मौजूदा दरों पर रीफाइनेंस करने के बाद प्रॉपर्टी नेगेटिव या बहुत कम कैशफ़्लो पैदा करती है; आप बिना किसी चल रही देनदारी के पूरी लिक्विडिटी चाहते हैं; आप रिटायरमेंट से पहले एक पोर्टफ़ोलियो को समेकित कर रहे हैं; या CGT दरों के काफ़ी बढ़ने की उम्मीद है (जिससे आगे टालना कम आकर्षक हो जाता है)। यदि नए मॉर्गेज भुगतान के बाद मासिक कैशफ़्लो नेगेटिव है, तो रीफाइनेंस के पक्ष में लंबी अवधि का तर्क काफ़ी कमज़ोर हो जाता है।</p>
@@ -305,19 +305,19 @@
   <div class="footer-bottom"><span>PropertyBrain.uk का संचालन EIGHTFINITY LTD द्वारा किया जाता है, जो यूनाइटेड किंगडम में पंजीकृत एक कंपनी है।</span></div>
 </footer>
 
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 function runRVS() {
   var propValue      = parseFloat(document.getElementById('rvs-value').value) || 0;
   var curMortgage    = parseFloat(document.getElementById('rvs-current-mortgage').value) || 0;
   var origPurchase   = parseFloat(document.getElementById('rvs-original-purchase').value) || 0;
   var rent           = parseFloat(document.getElementById('rvs-rent').value) || 0;
-  var ltv            = parseFloat(document.getElementById('rvs-ltv').value) || 75;
+  var ltv            = numOr('rvs-ltv', 75);
   var newRate        = parseFloat(document.getElementById('rvs-rate').value) || 5.5;
   var arrangeFee     = parseFloat(document.getElementById('rvs-arrangement').value) || 0;
   var legalRefi      = parseFloat(document.getElementById('rvs-legal-refi').value) || 0;
   var erc            = parseFloat(document.getElementById('rvs-erc').value) || 0;
-  var agentPct       = parseFloat(document.getElementById('rvs-agent').value) || 1.5;
+  var agentPct       = numOr('rvs-agent', 1.5);
   var legalSale      = parseFloat(document.getElementById('rvs-legal-sale').value) || 0;
   var cgtEl          = document.querySelector('input[name="rvs-cgt"]:checked');
   var cgtRate        = cgtEl ? parseFloat(cgtEl.value) : 0.24;
@@ -334,7 +334,7 @@ function runRVS() {
   // SELL
   var agentFee       = propValue * agentPct / 100;
   var totalSellCosts = agentFee + legalSale;
-  var cgtGain        = propValue - origPurchase;
+  var cgtGain        = propValue - origPurchase - totalSellCosts;
   var taxable        = Math.max(0, cgtGain - 3000);
   var cgtDue         = taxable * cgtRate;
   var netCashSell    = propValue - curMortgage - totalSellCosts - cgtDue;

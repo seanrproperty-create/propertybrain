@@ -149,6 +149,7 @@
                 <label class="toggle-pill"><input type="radio" name="flip-tax" value="income"> Income Tax</label>
               </div>
             </div>
+            <p class="hint">Tax estimate assumes all refurbishment counts as an improvement; repairs and decorating may not. The income tax option also deducts bridging interest.</p>
             <div class="form-group" id="income-tax-row" style="display:none">
               <label>Income Tax Rate <span class="hint">(%)</span></label>
               <div class="range-row">
@@ -290,7 +291,7 @@
   <div class="footer-bottom"><span>PropertyBrain.uk is operated by EIGHTFINITY LTD, a registered company in the United Kingdom.</span></div>
 </footer>
 
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 function runFlip() {
   var purchase   = parseFloat(document.getElementById('flip-purchase').value) || 0;
@@ -300,14 +301,14 @@ function runFlip() {
   var legalBuy    = parseFloat(document.getElementById('flip-legal-purchase').value) || 0;
   var survey      = parseFloat(document.getElementById('flip-survey').value) || 0;
   var refurb      = parseFloat(document.getElementById('flip-refurb').value) || 0;
-  var bridgeRate  = parseFloat(document.getElementById('flip-bridge-rate').value) || 0.75;
-  var bridgeMo    = parseFloat(document.getElementById('flip-bridge-months').value) || 6;
+  var bridgeRate  = numOr('flip-bridge-rate', 0.75);
+  var bridgeMo    = numOr('flip-bridge-months', 6);
   var salePrice   = parseFloat(document.getElementById('flip-sale').value) || 0;
-  var agentPct    = parseFloat(document.getElementById('flip-agent').value) || 1.5;
+  var agentPct    = numOr('flip-agent', 1.5);
   var legalSale   = parseFloat(document.getElementById('flip-legal-sale').value) || 0;
   var taxEl       = document.querySelector('input[name="flip-tax"]:checked');
   var taxType     = taxEl ? taxEl.value : 'cgt24';
-  var incomeRate  = parseFloat(document.getElementById('flip-income-rate').value) || 40;
+  var incomeRate  = numOr('flip-income-rate', 40);
 
   // Toggle income rate row
   var itRow = document.getElementById('income-tax-row');
@@ -320,14 +321,14 @@ function runFlip() {
   var totalSelling    = agentFee + legalSale;
 
   // CGT gain = sale - all allowable costs
-  var gain = salePrice - purchase - sdlt - legalBuy - survey - agentFee - legalSale;
+  var gain = salePrice - purchase - sdlt - legalBuy - survey - refurb - agentFee - legalSale;
   var tax  = 0;
   if (taxType === 'cgt24') {
     tax = Math.max(0, gain - 3000) * 0.24;
   } else if (taxType === 'cgt18') {
     tax = Math.max(0, gain - 3000) * 0.18;
   } else {
-    tax = Math.max(0, gain) * (incomeRate / 100);
+    tax = Math.max(0, gain - bridgeInterest) * (incomeRate / 100);
   }
 
   var netProfit    = salePrice - totalPurchase - totalRefurbFin - totalSelling - tax;

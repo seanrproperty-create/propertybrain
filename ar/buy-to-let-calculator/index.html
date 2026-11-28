@@ -347,13 +347,13 @@
   <div class="footer-bottom"><span>يُدار موقع PropertyBrain.uk بواسطة EIGHTFINITY LTD، شركة مسجلة في المملكة المتحدة.</span></div>
 </footer>
 
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 var _btlResult = null;
 
 function runBTL() {
   var price = parseFloat(document.getElementById('btl-price').value)||0;
-  var depositPct = parseFloat(document.getElementById('btl-deposit-pct').value)||25;
+  var depositPct = numOr('btl-deposit-pct', 25);
   var rate = parseFloat(document.getElementById('btl-rate').value)||5.5;
   var term = parseFloat(document.getElementById('btl-term').value)||25;
   var ioEl = document.querySelector('input[name="btl-io"]:checked');
@@ -362,10 +362,10 @@ function runBTL() {
   var isAdditional = purchaseEl ? purchaseEl.value === 'additional' : true;
   var country = document.getElementById('btl-country').value;
   var rent = parseFloat(document.getElementById('btl-rent').value)||0;
-  var mgmtPct = parseFloat(document.getElementById('btl-mgmt').value)||10;
-  var maintPct = parseFloat(document.getElementById('btl-maint').value)||5;
-  var insurance = parseFloat(document.getElementById('btl-insurance').value)||600;
-  var voidWks = parseFloat(document.getElementById('btl-void').value)||2;
+  var mgmtPct = numOr('btl-mgmt', 10);
+  var maintPct = numOr('btl-maint', 5);
+  var insurance = numOr('btl-insurance', 600);
+  var voidWks = numOr('btl-void', 2);
   var structEl = document.querySelector('input[name="btl-struct"]:checked');
   var isLtdCo = structEl ? structEl.value === 'ltdco' : false;
   var taxEl = document.querySelector('input[name="btl-tax"]:checked');

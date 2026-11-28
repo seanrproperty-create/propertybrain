@@ -150,15 +150,15 @@
   </div>
   <div class="footer-bottom"><span>PropertyBrain.uk is operated by EIGHTFINITY LTD, a registered company in the United Kingdom.</span></div>
 </footer>
-<script src="/assets/js/calculators.min.js?v=3" defer></script>
+<script src="/assets/js/calculators.min.js?v=4" defer></script>
 <script>
 function runSA() {
   var nightly = parseFloat(document.getElementById('sa-nightly').value)||0;
-  var occ = parseFloat(document.getElementById('sa-occ').value)||65;
-  var stays = parseFloat(document.getElementById('sa-stays').value)||8;
-  var platformPct = parseFloat(document.getElementById('sa-platform').value)||3;
-  var mgmtPct = parseFloat(document.getElementById('sa-mgmt').value)||20;
-  var cleaning = parseFloat(document.getElementById('sa-cleaning').value)||60;
+  var occ = numOr('sa-occ', 65);
+  var stays = numOr('sa-stays', 8);
+  var platformPct = numOr('sa-platform', 3);
+  var mgmtPct = numOr('sa-mgmt', 20);
+  var cleaning = numOr('sa-cleaning', 60);
   var mortgage = parseFloat(document.getElementById('sa-mortgage').value)||0;
 
   var r = calcSA(nightly, occ, platformPct, mgmtPct, cleaning, stays, mortgage);
@@ -182,7 +182,7 @@ function runSA() {
   if (tbody) {
     tbody.innerHTML = r.sensitivity.map(function(row) {
       var nc = colorClass(row.net);
-      return '<tr><td>' + row.occ + '%</td><td>' + fmt(row.gross + mortgage) + '/mo</td><td>' + fmt(row.gross) + '/mo</td><td class="'+nc+'">' + fmtSigned(row.net) + '/mo</td></tr>';
+      return '<tr><td>' + row.occ + '%</td><td>' + fmt(row.revenue) + '/mo</td><td>' + fmt(row.gross) + '/mo</td><td class="'+nc+'">' + fmtSigned(row.net) + '/mo</td></tr>';
     }).join('');
   }
   gtag('event','calculator_used',{calc:'sa',nightly:nightly,occ:occ});

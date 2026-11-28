@@ -5,7 +5,8 @@
 function fmt(n, dp) {
   dp = dp === undefined ? 0 : dp;
   if (n === null || n === undefined || isNaN(n)) return '—';
-  return '£' + Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  var s = Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  return (n < 0 && /[1-9]/.test(s) ? '-£' : '£') + s;
 }
 function fmtSigned(n, dp) {
   dp = dp === undefined ? 0 : dp;
@@ -33,6 +34,11 @@ function v(id) {
   if (!el) return 0;
   return parseFloat(el.value) || 0;
 }
+function numOr(id, fallback) {
+  var el = document.getElementById(id);
+  var n = el ? parseFloat(el.value) : NaN;
+  return isNaN(n) ? fallback : n;
+}
 function setEl(id, val, cls) {
   var el = document.getElementById(id);
   if (!el) return;
@@ -52,10 +58,13 @@ function calcSDLT(price, type, country) {
   var breakdown = [];
   country = country || 'england';
   type = type || 'standard';
+  // Higher rates / ADS do not apply to an extra property under 40,000
+  if (type === 'additional' && price < 40000) type = 'standard';
 
   if (country === 'scotland') {
     var SDLT_SCOT_ADS_RATE = 8;
-    var bands = [[0,145000,0],[145000,250000,0.02],[250000,325000,0.05],[325000,750000,0.10],[750000,Infinity,0.12]];
+    var nil = type === 'firsttime' ? 175000 : 145000;
+    var bands = [[0,nil,0],[nil,250000,0.02],[250000,325000,0.05],[325000,750000,0.10],[750000,Infinity,0.12]];
     bands.forEach(function(b) {
       if (price <= b[0]) return;
       var taxable = Math.min(price, b[1]) - b[0];
@@ -167,7 +176,8 @@ function calcBTL(p) {
 
   var mortResult = calcMortgage(loan, p.rate, p.term, p.interestOnly);
   var mortMonthly = mortResult.monthly;
-  var annInterest = p.interestOnly ? mortMonthly * 12 : (mortMonthly * 12 - loan / p.term);
+  // Interest actually paid in year 1
+  var annInterest = loan > 0 && mortMonthly > 0 ? buildAmortisation(loan, p.rate, p.term, p.interestOnly)[0].interest : 0;
 
   var voidFactor = 1 - (p.voidWeeks || 0) / 52;
   var effectiveRent = p.monthlyRent * voidFactor;
@@ -187,7 +197,7 @@ function calcBTL(p) {
   } else {
     taxable = Math.max(0, grossProfit);
     var grossTax = taxable * ((p.taxBand || 20) / 100);
-    var s24Relief = annInterest * (S24_RELIEF_CREDIT_RATE / 100);
+    var s24Relief = Math.min(annInterest, taxable) * (S24_RELIEF_CREDIT_RATE / 100);
     taxPayable = Math.max(0, grossTax - s24Relief);
   }
 
@@ -248,7 +258,7 @@ function calcSA(nightly, occupancyPct, platformPct, mgmtPct, cleaningPer, staysP
   for (var occ = 40; occ <= 90; occ += 10) {
     var rev = nightly * (occ/100) * 365 / 12;
     var c = rev * ((platformPct+mgmtPct)/100) + cleaning;
-    sensitivity.push({ occ: occ, gross: rev - c, net: rev - c - mortgage });
+    sensitivity.push({ occ: occ, revenue: rev, gross: rev - c, net: rev - c - mortgage });
   }
   return { annualRev: annualRev, monthlyRev: monthlyRev, platform: platform, mgmt: mgmt, cleaning: cleaning, costs: costs, grossMo: grossMo, netMo: netMo, sensitivity: sensitivity };
 }

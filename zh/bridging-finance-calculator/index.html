@@ -66,7 +66,7 @@
   <div class="container">
     <div class="breadcrumb"><a href="/">首页</a> › 过桥贷款计算器</div>
     <h1>英国过桥贷款计算器</h1>
-    <p>即时计算任何英国过桥贷款的安排费、月度利息、退出费、总成本及实际 APR。</p>
+    <p>即时计算任何英国过桥贷款的安排费、月度利息、退出费、总成本及含费用的单利年化成本。</p>
   </div>
 </section>
 
@@ -128,7 +128,7 @@
             <div class="result-divider"></div>
             <div class="result-row"><span class="result-row__label">净到账资金</span><span class="result-row__value" id="r_net_funds">—</span></div>
             <div class="result-row"><span class="result-row__label">所需现金总额</span><span class="result-row__value accent" id="r_cash_needed">—</span></div>
-            <div class="result-row"><span class="result-row__label">实际 APR</span><span class="result-row__value" id="r_apr">—</span></div>
+            <div class="result-row"><span class="result-row__label">年化成本（含费用，单利）</span><span class="result-row__value" id="r_apr">—</span></div>
           </div>
         </div>
       </div>
@@ -243,7 +243,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/calculators.js"></script>
+<script src="/assets/js/calculators.js?v=4"></script>
 <script>
 function calc() {
   const purchase = parseFloat(document.getElementById('purchase').value) || 0;

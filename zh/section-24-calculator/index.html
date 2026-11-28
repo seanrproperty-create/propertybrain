@@ -260,7 +260,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/calculators.js"></script>
+<script src="/assets/js/calculators.js?v=4"></script>
 <script>
 function calc() {
   const rent = parseFloat(document.getElementById('rent').value) || 0;
@@ -272,7 +272,7 @@ function calc() {
   const tax_pre = Math.max(profit_pre, 0) * rate;
   const net_pre = rent - interest - expenses - tax_pre;
   const profit_post = rent - expenses;
-  const tax_credit = interest * 0.20;
+  const tax_credit = Math.max(Math.min(interest, profit_post), 0) * 0.20;
   const tax_post = Math.max(profit_post * rate - tax_credit, 0);
   const net_post = rent - interest - expenses - tax_post;
   const extra_tax = tax_post - tax_pre;

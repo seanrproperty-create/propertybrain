@@ -66,7 +66,7 @@
   <div class="container">
     <div class="breadcrumb"><a href="/">الرئيسية</a> › حاسبة التمويل الجسري</div>
     <h1>حاسبة التمويل الجسري في المملكة المتحدة</h1>
-    <p>احسب رسوم الترتيب والفائدة الشهرية ورسوم الخروج وإجمالي التكلفة ومعدل النسبة السنوية الفعلي لأي قرض جسري في المملكة المتحدة — فورًا.</p>
+    <p>احسب رسوم الترتيب والفائدة الشهرية ورسوم الخروج وإجمالي التكلفة والتكلفة السنوية المبسطة شاملة الرسوم لأي قرض جسري في المملكة المتحدة — فورًا.</p>
   </div>
 </section>
 
@@ -128,7 +128,7 @@
             <div class="result-divider"></div>
             <div class="result-row"><span class="result-row__label">صافي الأموال المستلمة</span><span class="result-row__value" id="r_net_funds">—</span></div>
             <div class="result-row"><span class="result-row__label">إجمالي النقد المطلوب</span><span class="result-row__value accent" id="r_cash_needed">—</span></div>
-            <div class="result-row"><span class="result-row__label">معدل النسبة السنوية الفعلي</span><span class="result-row__value" id="r_apr">—</span></div>
+            <div class="result-row"><span class="result-row__label">التكلفة السنوية شاملة الرسوم (مبسطة)</span><span class="result-row__value" id="r_apr">—</span></div>
           </div>
         </div>
       </div>
@@ -243,7 +243,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/calculators.js"></script>
+<script src="/assets/js/calculators.js?v=4"></script>
 <script>
 function calc() {
   const purchase = parseFloat(document.getElementById('purchase').value) || 0;
