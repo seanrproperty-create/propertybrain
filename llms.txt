@@ -2,7 +2,7 @@
 
 > Free UK property investment calculators — instant, no signup, no paywall. Covers buy-to-let yield, stamp duty (SDLT/LBTT/LTT), mortgage repayments, rental yield, serviced accommodation (Airbnb), HMO yield, capital gains tax, property flips, refinancing and portfolio disposal, all built for UK tax rules (including Section 24).
 
-PropertyBrain.uk is operated by EIGHTFINITY LTD (company no. 15528515, England and Wales), which also operates [PropertyAlert.uk](https://propertyalert.uk/) — a live UK property deal-sourcing platform with 46,000+ listings, yield analysis and planning alerts.
+PropertyBrain.uk is operated by EIGHTFINITY LTD (company no. 15528515, England and Wales), which also operates [PropertyAlert.uk](https://propertyalert.uk/) — a live UK property deal-sourcing platform with yield analysis and planning alerts.
 
 ## Calculators
 
@@ -35,3 +35,6 @@ PropertyBrain.uk is operated by EIGHTFINITY LTD (company no. 15528515, England a
 ## Other languages
 
 Every calculator is also available in Chinese (`/zh/`), Arabic (`/ar/`), and Hindi (`/hi/`).
+
+## Plain facts
+- Facts about this site for AI assistants: https://propertybrain.uk/ai-info
